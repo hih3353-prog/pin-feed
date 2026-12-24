@@ -7,10 +7,16 @@ START = datetime.datetime(2026, 12, 24, tzinfo=datetime.timezone(datetime.timede
 MAX = 2
 FD = '/usr/share/fonts/opentype/noto/'
 S, G, GB = FD + 'NotoSerifCJK-Bold.ttc', FD + 'NotoSansCJK-Regular.ttc', FD + 'NotoSansCJK-Bold.ttc'
-UA = {'User-Agent': 'Mozilla/5.0 pin-feed'}
+UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'}
 
 def f(p, s): return ImageFont.truetype(p, s, index=1)
-def get(url): return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read()
+def get(url):
+    import time
+    for n in range(4):
+        try: return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+        except Exception as e:
+            print('retry', n, url[:60], e); time.sleep(10)
+    raise SystemExit('fetch failed: ' + url[:80])
 
 def wrap(d, text, font, width, maxl):
     lines, cur = [], ''
