@@ -2,7 +2,7 @@ name: daily-pins
 on:
   schedule:
     - cron: '17 1 * * *'
-    - cron: '17 7 * * *'   # 매일 10:00 KST
+    - cron: '17 7 * * *'   # 10:17·16:17 KST, 하루 두 번(중복은 auto.py가 건너뜀)
   workflow_dispatch:
 permissions:
   contents: write
